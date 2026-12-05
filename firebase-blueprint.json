@@ -1,0 +1,350 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private per-user profile storing active workspace pointer and voice language preference.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document path."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name recorded on order entries."
+        },
+        "activeWorkspaceId": {
+          "type": "string",
+          "description": "Optional ID of the currently joined wholesale workspace."
+        },
+        "preferredLocale": {
+          "type": "string",
+          "description": "Preferred speech recognition locale.",
+          "enum": ["hi-IN", "gu-IN", "en-IN"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "preferredLocale", "createdAt", "updatedAt"]
+    },
+    "JoinCode": {
+      "title": "JoinCode",
+      "description": "Exact-lookup shop join code mapping a 6-character code to a workspace ID.",
+      "type": "object",
+      "properties": {
+        "workspaceId": {
+          "type": "string",
+          "description": "Target workspace document ID."
+        },
+        "workspaceName": {
+          "type": "string",
+          "description": "Human-readable shop name."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the workspace owner who created the join code."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["workspaceId", "workspaceName", "ownerId", "createdAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "Shared wholesale shop workspace supporting up to 20 simultaneous staff members.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Wholesale business name."
+        },
+        "joinCode": {
+          "type": "string",
+          "description": "6-character uppercase alphanumeric team join code."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the workspace owner."
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Display name of the workspace owner."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list (max 20) of authorized staff UIDs."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["name", "joinCode", "ownerId", "ownerName", "memberUids", "createdAt", "updatedAt"]
+    },
+    "CompanyMapping": {
+      "title": "CompanyMapping",
+      "description": "Permanent mapping from a Brand/Company to its supplying Vendor.",
+      "type": "object",
+      "properties": {
+        "workspaceId": {
+          "type": "string",
+          "description": "Parent workspace ID."
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Display name of the company or brand (e.g., Crazy Cat)."
+        },
+        "companyKey": {
+          "type": "string",
+          "description": "Normalized slug of the company name."
+        },
+        "vendorName": {
+          "type": "string",
+          "description": "Display name of the supplying vendor (e.g., ABC Party)."
+        },
+        "vendorKey": {
+          "type": "string",
+          "description": "Normalized slug of the vendor name."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized authorized workspace member UIDs (max 20)."
+        },
+        "createdByUid": {
+          "type": "string",
+          "description": "UID of the user who created the mapping."
+        },
+        "createdByName": {
+          "type": "string",
+          "description": "Name of the user who created the mapping."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "UID of the user who last updated the mapping."
+        },
+        "updatedByName": {
+          "type": "string",
+          "description": "Name of the user who last updated the mapping."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "workspaceId",
+        "companyName",
+        "companyKey",
+        "vendorName",
+        "vendorKey",
+        "memberUids",
+        "createdByUid",
+        "createdByName",
+        "updatedByUid",
+        "updatedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PendingOrderItem": {
+      "title": "PendingOrderItem",
+      "description": "Aggregated pending wholesale order line item organized by vendor, company, product, and unit.",
+      "type": "object",
+      "properties": {
+        "workspaceId": {
+          "type": "string",
+          "description": "Parent workspace ID."
+        },
+        "vendorName": {
+          "type": "string",
+          "description": "Supplying vendor display name."
+        },
+        "vendorKey": {
+          "type": "string",
+          "description": "Normalized vendor slug."
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Company/Brand display name."
+        },
+        "companyKey": {
+          "type": "string",
+          "description": "Normalized company slug."
+        },
+        "productName": {
+          "type": "string",
+          "description": "Product/Item display name (e.g., PIN No. 1)."
+        },
+        "productKey": {
+          "type": "string",
+          "description": "Normalized product slug."
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Total aggregated pending quantity (1 to 1000000)."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unit of measure (e.g., Box, Pcs, Doz, Carton)."
+        },
+        "lastSubmissionId": {
+          "type": "string",
+          "description": "Idempotency key of the most recent submission to prevent accidental duplicates."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized authorized workspace member UIDs (max 20)."
+        },
+        "createdByUid": {
+          "type": "string",
+          "description": "UID of the staff member who first added this item."
+        },
+        "createdByName": {
+          "type": "string",
+          "description": "Name of the staff member who first added this item."
+        },
+        "lastUpdatedByUid": {
+          "type": "string",
+          "description": "UID of the staff member who most recently added to or edited this item."
+        },
+        "lastUpdatedByName": {
+          "type": "string",
+          "description": "Name of the staff member who most recently added to or edited this item."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "workspaceId",
+        "vendorName",
+        "vendorKey",
+        "companyName",
+        "companyKey",
+        "productName",
+        "productKey",
+        "quantity",
+        "unit",
+        "lastSubmissionId",
+        "memberUids",
+        "createdByUid",
+        "createdByName",
+        "lastUpdatedByUid",
+        "lastUpdatedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderActivityLog": {
+      "title": "OrderActivityLog",
+      "description": "Audit trail entry showing which staff member added, edited, mapped, or cleared an order and when.",
+      "type": "object",
+      "properties": {
+        "workspaceId": {
+          "type": "string",
+          "description": "Parent workspace ID."
+        },
+        "actionType": {
+          "type": "string",
+          "enum": ["ADD", "EDIT", "DELETE", "CLEAR_VENDOR", "MAP_VENDOR"]
+        },
+        "vendorName": {
+          "type": "string",
+          "description": "Vendor associated with the action."
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Company associated with the action (optional empty string for vendor clear)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Human-readable description of the entry."
+        },
+        "actorUid": {
+          "type": "string",
+          "description": "UID of the staff member performing the action."
+        },
+        "actorName": {
+          "type": "string",
+          "description": "Display name of the staff member performing the action."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized authorized workspace member UIDs (max 20)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Event timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "workspaceId",
+        "actionType",
+        "vendorName",
+        "companyName",
+        "summary",
+        "actorUid",
+        "actorName",
+        "memberUids",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user settings and active workspace link."
+    },
+    "/join_codes/{code}": {
+      "schema": { "$ref": "#/entities/JoinCode" },
+      "description": "Exact-lookup code allowing team members to join a shared wholesale workspace."
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Shared wholesale shop workspace."
+    },
+    "/workspaces/{workspaceId}/company_mappings/{mappingId}": {
+      "schema": { "$ref": "#/entities/CompanyMapping" },
+      "description": "Permanent brand/company to vendor assignments."
+    },
+    "/workspaces/{workspaceId}/order_items/{itemId}": {
+      "schema": { "$ref": "#/entities/PendingOrderItem" },
+      "description": "Live vendor-wise pending order items."
+    },
+    "/workspaces/{workspaceId}/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/OrderActivityLog" },
+      "description": "Recent staff activity log recording user name and date/time."
+    }
+  }
+}

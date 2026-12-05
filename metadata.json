@@ -1,0 +1,6 @@
+{
+  "name": "Shivam Yadi",
+  "description": "Shared voice-based vendor order management app for wholesale teams with company-vendor mapping and real-time order sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
